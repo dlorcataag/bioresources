@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TAAG microorganism bioresource record",
+  "type": "object",
+  "required": ["record_id", "created_at", "query", "language", "organism", "growth_conditions", "matrices", "sources", "limitations"],
+  "properties": {
+    "record_id": {"type": "string"},
+    "created_at": {"type": "string"},
+    "query": {"type": "string"},
+    "language": {"type": "string", "enum": ["es-en"]},
+    "organism": {
+      "type": "object",
+      "required": ["current_name"],
+      "properties": {
+        "current_name": {"type": "string"},
+        "rank": {"type": ["string", "null"]},
+        "taxonomy_id": {"type": ["string", "null"]},
+        "former_names": {"type": "array"}
+      }
+    },
+    "growth_conditions": {"type": "array"},
+    "matrices": {"type": "array"},
+    "biosafety": {"type": ["object", "null"]},
+    "sources": {"type": "array"},
+    "excluded_sources": {"type": "array"},
+    "limitations": {"type": "array"}
+  }
+}

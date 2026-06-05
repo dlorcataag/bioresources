@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TAAG sanitized strain inventory export",
+  "type": "object",
+  "required": ["internal_code", "organism_name", "storage_status"],
+  "properties": {
+    "internal_code": {"type": "string"},
+    "organism_name": {"type": "string"},
+    "strain_id": {"type": ["string", "null"]},
+    "storage_status": {"type": "string"},
+    "matrix_or_source": {"type": ["string", "null"]},
+    "passage": {"type": ["string", "number", "null"]},
+    "date": {"type": ["string", "null"]},
+    "notes_public": {"type": ["string", "null"]}
+  }
+}
